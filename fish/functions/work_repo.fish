@@ -1,17 +1,19 @@
 function work_repo
-  set repoTopLevel (git rev-parse --show-toplevel 2>/dev/null)
+  set repoTopLevel (git rev-parse --show-toplevel 2>/dev/null || jj log -r @ --no-graph 2>/dev/null)
 
   if [ "$repoTopLevel" != "" ]
-    if [ "$repoTopLevel" != "$work_repo_last_path" ]
-      set --global work_repo_last_path "$repo"
-      if git remote get-url origin > /dev/null 2>&1
-        set --local origin (git remote get-url origin)
+    if [ "$repoTopLevel" != "$workRepoLastPath" ]
+      set --global workRepoLastPath "$repo"
+      set --local origin (git remote get-url origin 2>/dev/null || jj git remote list | rg origin 2>/dev/null)
+
+      if [ "$origin" != "" ]
         set --local name (string match -r "(?:github.com[/:])(.*?)(?:\.git)?\Z" $origin)
-        set --global work_repo_last_name $name[2]
+        set --global workRepoLastName $name[2]
       else
-        set --global work_repo_last_name (pwd)
+
+        set --global workRepoLastName (pwd)
       end
     end
-    echo "$work_repo_last_name"
+    echo "$workRepoLastName"
   end
 end

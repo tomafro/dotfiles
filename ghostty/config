@@ -1,0 +1,38 @@
+font-family = Fira Code
+font-style = Regular
+font-size = 15
+
+window-padding-x = 8
+
+macos-titlebar-style = native
+
+background = #000000
+foreground = #ffffff
+
+palette = 0=#000000
+palette = 1=#FF9A9A
+palette = 2=#D8FF98
+palette = 3=#FFFC99
+palette = 4=#99E5FF
+palette = 5=#F09AFF
+palette = 6=#99FEFF
+palette = 7=#CCCCCC
+palette = 8=#666666
+palette = 9=#CC7A7A
+palette = 10=#AECD7A
+palette = 11=#CDCA7B
+palette = 12=#7BB8CD
+palette = 13=#C07BCC
+palette = 14=#7ACBCC
+palette = 15=#FFFFFF
+
+shell-integration = fish
+
+macos-icon = custom-style
+macos-icon-frame = beige
+macos-icon-screen-color = #1c1414
+macos-icon-ghost-color = #8FA0DA
+
+macos-shortcuts = allow
+
+keybind = shift+enter=text:\x1b\r

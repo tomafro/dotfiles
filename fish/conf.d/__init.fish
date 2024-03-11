@@ -9,3 +9,8 @@ if status is-interactive
 else
   mise activate fish --shims | source
 end
+
+set --export PATH "$DOTFILES_PATH/bin" $PATH
+set --export EDITOR "$DOTFILES_PATH/bin/zed-wait-new"
+
+abbr --add man --set-cursor 'mandoc -T pdf "$(/usr/bin/man -w %)" | open -fa Preview'

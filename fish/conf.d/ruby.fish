@@ -10,3 +10,4 @@ set PATH ./.bundle/../bin $BUNDLE_BIN $PATH
 
 abbr --add bi bundle install
 abbr --add rt "spring stop && rails test"
+abbr --add rake "bundle exec rake"

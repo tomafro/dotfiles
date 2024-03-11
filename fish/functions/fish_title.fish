@@ -8,8 +8,8 @@ function fish_title
       echo "$argv[1]"
     end
   else
-    set branch (git branch --show-current)
-    set full_repo "$repo:$branch"
+    set working_copy (jj log --no-graph -r @ -T 'working_copies')
+    set full_repo "$working_copy$repo"
 
     if [ "$argv[1]" = "" ]
       echo "$full_repo"

@@ -1,0 +1,92 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run the `open default settings` command
+// from the command palette or from `Zed` application menu.
+{
+  "colorize_brackets": true,
+  "ssh_connections": [
+    {
+      "host": "black-box.local",
+      "username": "tom",
+      "args": [],
+      "projects": [
+        {
+          "paths": [
+            "/var/services/homes/tom"
+          ]
+        }
+      ]
+    }
+  ],
+  "edit_predictions": {
+    "mode": "eager",
+    "copilot": {
+      "proxy": null,
+      "proxy_no_verify": null,
+      "enterprise_uri": null
+    },
+    "enabled_in_text_threads": false
+  },
+  "features": {
+    "edit_prediction_provider": "zed"
+  },
+  "agent": {
+    "inline_assistant_model": {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5-latest"
+    },
+    "default_model": {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6-latest"
+    },
+  },
+  "theme": "Warmdot (after Rosé Pine)",
+  "buffer_font_family": "Monaspace Neon",
+  "buffer_font_weight": 100,
+  "buffer_font_features": {
+    "calt": true,
+    "ss01": true,
+    "ss02": true,
+    "ss03": true,
+    "ss04": false,
+    "ss05": false,
+    "ss06": false,
+    "ss07": false,
+    "ss08": false,
+    "ss09": false,
+    "liga": false
+  },
+  "ui_font_family": "SF Pro",
+  "buffer_font_size": 15,
+  "tab_size": 2,
+  "tabs": {
+    // Show git status colors in the editor tabs.
+    "git_status": true,
+    // Position of the close button on the editor tabs.
+    "close_position": "right",
+    "show_diagnostics": "errors"
+  },
+  "format_on_save": "off",
+  "file_types": {
+    "Shell Script": ["bats"]
+  },
+  "languages": {
+    "Rust": {
+      "tab_size": 4,
+      "format_on_save": "on"
+    },
+    "Clojure": {
+      "format_on_save": "on",
+      "indent_guides": {
+        "active_line_width": 2,
+        "background_coloring": "disabled",
+        "coloring": "fixed"
+      },
+      "linked_edits": false
+    }
+  },
+}

@@ -1,6 +1,3 @@
-[user]
-	name = Tom Ward
-	email = tom@popdog.net
 [core]
 	excludesfile = ~/.gitignore
 	# pager = delta --syntax-theme 1337
@@ -20,8 +17,6 @@
 	wordregex = [[:alnum:]]+|[^[:space:]]
 [difftool "vscode"]
 	cmd = code --wait --diff $LOCAL $REMOTE
-[credential]
-	helper = osxkeychain
 [rebase]
 	autostash = true
 [commit]
@@ -35,5 +30,14 @@
 	smudge = git-lfs smudge -- %f
 [init]
 	defaultBranch = main
-[includeIf "gitdir:~/Code/farillio/"]
-  path = ~/Code/farillio/.gitconfig
+[http]
+	postBuffer = 157286400
+[credential "https://github.com"]
+	helper =
+	helper = !/Users/tom/.local/share/mise/installs/gh/2.87.3/gh_2.87.3_macOS_arm64/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/Users/tom/.local/share/mise/installs/gh/2.87.3/gh_2.87.3_macOS_arm64/bin/gh auth git-credential
+[user]
+	name = Tom Ward
+	email = tom@popdog.net

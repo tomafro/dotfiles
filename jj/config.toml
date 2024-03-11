@@ -2,13 +2,100 @@
 name = "Tom Ward"
 email = "tom@popdog.net"
 
+[git]
+write-change-id-header = true
+
+[snapshot]
+max-new-file-size = "25MiB"
+
 [ui]
 editor = "zed --wait"
 default-command = "status"
-
-[ui.diff]
-tool = ["difft", "--color=always", "$left", "$right"]
+diff-formatter = ["difft", "--color=always", "$left", "$right"]
 
 [template-aliases]
 'format_timestamp(timestamp)' = 'timestamp.ago()'
-'format_short_signature(signature)' = 'signature.username()'
+'format_short_signature(signature)' = 'if((signature.email() == "tom@popdog.net" || signature.email() == "tom@farill.io"), label("mine", signature.email()), signature.email())'
+'tiny' = 'separate(" ", change_id.shortest(8), description.first_line(), local_branches, remote_branches)'
+
+[revset-aliases]
+open = "(mine() ~ ::trunk()) ~ heads(empty())"
+wip = 'open & description("wip: ")'
+ready = 'open ~ wip'
+flat = 'descendants(((ancestors(@) | descendants(@)) ~ ::trunk())-)'
+
+[templates]
+# log_node = '''
+#   if(author.email().starts_with("tom@popdog.net") || author.email().starts_with("tom@farill.io"), label("mine", "&"),
+#     label("other", " ")
+#   )
+# '''
+# ○●◌
+#
+#
+# if(description.starts_with("wip: "), label("mine wip node", "◌"), label("mine node", "○"))
+# ),
+# label("node", "○")
+
+draft_commit_description = '''
+concat(
+  description,
+  indent("JJ: ·",
+    concat(
+      "\nThis commit contains the following changes:\n",
+      indent("    ", diff.stat(76)),
+      "\n",
+      indent("    ", diff.git()),
+    ),
+  ),
+)
+'''
+
+log_node = '''
+  if(current_working_copy, label("working_copy node", "@"),
+    if(root, "┴",
+      if(immutable, label("immutable node", "●"),
+        if((author.email() == "tom@popdog.net" || author.email() == "tom@farill.io"),
+          if(description.starts_with("wip: "), label("mine wip node", "◌"), if(conflict, label("mine conflict node", "✖︎"), label("mine node", "○"))),
+          label("node", "○"))
+      )
+    )
+  )
+'''
+op_log_node = 'if(current_operation, "@", "◉")'
+log_node_elided = 'label("elided node", "⇋")'
+
+[colors]
+change_id = "#07E7C5"
+commit_id = "#07E7C5"
+prefix = { fg = "#07E7C5", bold = false }
+rest = { fg = "#3F7F75" }
+"working_copy prefix" = { bold = true }
+"working_copy rest" = { bold = true }
+email = "#FEE56B"
+"mine email" = "#FEE56B"
+username = "#FEE56B"
+timestamp = "white"
+branch = "#FE9C6B"
+branches = "#FE9C6B"
+local_branches = "#FE9C6B"
+remote_branches = "#FE9C6B"
+tags = "#FE9C6B"
+git_refs = "#FEE56B"
+git_head = "#FEE56B"
+"description placeholder" = "#FEE56B"
+"working_copies" = "#CDFE6B"
+"empty" = "#FEE56B"
+"empty description placeholder" = "#FEE56B"
+"working_copy node" = { fg = "#FEE56B", bold = true }
+"working_copy branch" = "#FE9C6B"
+"working_copy branches" = "#FE9C6B"
+"working_copy local_branches" = "#FE9C6B"
+"working_copy remote_branches" = "#FE9C6B"
+"working_copy tags" = "bright magenta"
+"mine node" = { fg = "#FEE56B", bold = true }
+"mine conflict node" = { fg = "#FE6B6B", bold = true }
+"conflict" = "#FE6B6B"
+"working_copy empty" = "#FEE56B"
+"working_copy empty description placeholder" = "#FEE56B"
+"root" = "#FE9C6B"

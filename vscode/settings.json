@@ -113,7 +113,7 @@
         "settings": {
           "foreground": "#afe0da"
         }
-      },
+      }
     ]
   },
   "files.trimTrailingWhitespace": true,
@@ -188,7 +188,7 @@
   "bracket-pair-colorizer-2.colors": [
     "#ffffff",
     "#f8d2a1",
-    "#afe0da",
+    "#afe0da"
   ],
   "bracket-pair-colorizer-2.showHorizontalScopeLine": false,
   "bracket-pair-colorizer-2.showVerticalScopeLine": false,

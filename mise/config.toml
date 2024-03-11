@@ -6,6 +6,7 @@ node = "latest"
 babashka = "latest"
 java = "latest"
 python = "latest"
+clojure = "latest"
 
 [settings]
 verbose = false

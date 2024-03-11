@@ -1,0 +1,9 @@
+[{
+    "context": "Editor",
+    "bindings": {
+      "shift-enter": [
+        "workspace::SendKeystrokes",
+        "cmd-c ctrl-` cmd-v enter cmd-shift-e cmd-shift-e down"
+      ]
+    }
+}]
