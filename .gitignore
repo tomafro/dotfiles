@@ -1,2 +1,4 @@
 **/.lsp
 **/.clj-kondo
+/zed/embeddings/**/**
+/zed/prompts/**/**
